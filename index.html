@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Autorização de Uso de Imagem — MCP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0f1f3d;--navy-mid:#1a3260;--navy-light:#2a4a8a;
+  --gold:#c8a84b;--gold-light:#e2c97a;
+  --cream:#f9f6f0;--cream-dark:#f0ebe0;
+  --text:#1a1a2e;--text-muted:#5a6070;
+  --border:#d8d0c0;--white:#ffffff;
+  --success-bg:#e8f5ee;--success:#1e6b4a;
+  --error:#8b1a1a;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+
+.topbar{background:var(--navy);padding:0.55rem 1.25rem;display:flex;align-items:center;justify-content:space-between}
+.topbar-brand{font-family:'Lora',serif;font-size:12px;color:var(--gold-light);letter-spacing:0.08em;text-transform:uppercase}
+.topbar-secure{font-size:11px;color:rgba(255,255,255,0.4)}
+
+.hero{background:var(--navy);padding:2.75rem 1.5rem 2.5rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 110%,rgba(200,168,75,0.13) 0%,transparent 70%);pointer-events:none}
+.seal{width:62px;height:62px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-family:'Lora',serif;font-size:20px;font-weight:600;color:var(--gold);position:relative;z-index:1}
+.hero h1{font-family:'Lora',serif;font-size:clamp(1.35rem,5vw,1.9rem);font-weight:600;color:#fff;margin-bottom:0.5rem;position:relative;z-index:1}
+.hero p{font-size:12px;color:rgba(255,255,255,0.45);letter-spacing:0.02em;position:relative;z-index:1;line-height:1.7}
+.gold-line{width:36px;height:1.5px;background:var(--gold);margin:1.1rem auto 0;opacity:0.65}
+
+main{flex:1;max-width:580px;width:100%;margin:0 auto;padding:2rem 1.1rem 4rem}
+
+.section-label{font-size:10px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--navy-light);margin-bottom:0.9rem;display:flex;align-items:center;gap:8px}
+.section-label::after{content:"";flex:1;height:0.5px;background:var(--border)}
+
+.card{background:var(--white);border:0.5px solid var(--border);border-radius:14px;padding:1.5rem;margin-bottom:1.1rem;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+
+.field{margin-bottom:1.1rem}
+.field:last-child{margin-bottom:0}
+.field-label{display:block;font-size:11px;font-weight:500;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px}
+
+input[type=text],input[type=date]{
+  width:100%;height:48px;padding:0 14px;
+  border:1px solid var(--border);border-radius:9px;
+  font-family:'DM Sans',sans-serif;font-size:16px;color:var(--text);
+  background:var(--cream);-webkit-appearance:none;appearance:none;
+  transition:border-color .18s,box-shadow .18s,background .18s
+}
+input[type=date]{color-scheme:light}
+input:focus{outline:none;border-color:var(--navy-light);background:#fff;box-shadow:0 0 0 3px rgba(42,74,138,0.1)}
+input.invalid{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,0.08)}
+.field-error{font-size:12px;color:var(--error);margin-top:5px;display:none}
+
+.terms-scroll{background:var(--cream);border:0.5px solid var(--border);border-radius:9px;padding:1.1rem;font-size:13px;color:var(--text-muted);line-height:1.8;max-height:210px;overflow-y:auto;margin-bottom:1.1rem}
+.terms-scroll::-webkit-scrollbar{width:3px}
+.terms-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.terms-scroll p{margin-bottom:0.8rem}
+.terms-scroll p:last-child{margin-bottom:0}
+.terms-scroll strong{color:var(--text);font-weight:500}
+
+.check-wrap{display:flex;align-items:flex-start;gap:11px;cursor:pointer;padding:1rem;border-radius:9px;border:1px solid var(--border);background:var(--cream);transition:border-color .18s,background .18s;user-select:none;-webkit-tap-highlight-color:transparent}
+.check-wrap:active{background:#eef2ff}
+.check-wrap input[type=checkbox]{width:20px;height:20px;min-width:20px;cursor:pointer;accent-color:var(--navy);margin-top:1px}
+.check-text{font-size:14px;color:var(--text);line-height:1.55}
+
+.btn-submit{width:100%;height:54px;margin-top:1.4rem;background:var(--navy);color:#fff;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:500;letter-spacing:0.03em;border:none;border-radius:11px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .1s;position:relative;overflow:hidden}
+.btn-submit::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,168,75,0.15) 0%,transparent 60%);pointer-events:none}
+.btn-submit:active{transform:scale(0.985);background:var(--navy-mid)}
+.btn-submit:disabled{opacity:0.42;cursor:not-allowed}
+
+.meta-note{font-size:11.5px;color:var(--text-muted);text-align:center;margin-top:0.9rem;line-height:1.65}
+
+#success-section{display:none}
+.success-card{background:var(--white);border:0.5px solid var(--border);border-radius:14px;padding:2.5rem 1.5rem;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.05)}
+.success-icon{width:60px;height:60px;border-radius:50%;background:var(--success-bg);border:1px solid rgba(30,107,74,0.2);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-size:28px;color:var(--success)}
+.success-title{font-family:'Lora',serif;font-size:1.35rem;font-weight:600;color:var(--text);margin-bottom:0.5rem}
+.success-body{font-size:14px;color:var(--text-muted);line-height:1.7;margin-bottom:1.25rem}
+.success-body strong{color:var(--text);font-weight:500}
+.receipt{background:var(--cream);border:0.5px solid var(--border);border-radius:9px;padding:1rem 1.15rem;text-align:left;font-size:13px;color:var(--text-muted);line-height:2.1}
+.receipt strong{color:var(--text);font-weight:500}
+
+footer{background:var(--navy);padding:1.4rem 1.5rem;text-align:center;font-size:11px;color:rgba(255,255,255,0.32);line-height:1.8}
+footer a{color:rgba(200,168,75,0.65);text-decoration:none}
+footer strong{color:rgba(255,255,255,0.5)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card{animation:fadeUp .45s ease both}
+.card:nth-child(2){animation-delay:.07s}
+.card:nth-child(3){animation-delay:.13s}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-brand">MCP Apoio Administrativo</span>
+  <span class="topbar-secure">🔒 Formulário seguro</span>
+</div>
+
+<div class="hero">
+  <div class="seal">MC</div>
+  <h1>Autorização de uso de imagem</h1>
+  <p>MCP Apoio Administrativo e Comercial Ltda<br>CNPJ 41.593.784/0001-96</p>
+  <div class="gold-line"></div>
+</div>
+
+<main>
+  <div id="form-section">
+
+    <p class="section-label">Identificação</p>
+    <div class="card">
+      <div class="field">
+        <label class="field-label" for="doc">CPF ou RG</label>
+        <input type="text" id="doc" placeholder="000.000.000-00" maxlength="18" autocomplete="off" inputmode="numeric"/>
+        <div class="field-error" id="err-doc">Informe um número de documento válido.</div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="nome">Nome completo</label>
+        <input type="text" id="nome" placeholder="Digite seu nome completo" autocomplete="name"/>
+        <div class="field-error" id="err-nome">Informe nome e sobrenome.</div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="nasc">Data de nascimento</label>
+        <input type="date" id="nasc"/>
+        <div class="field-error" id="err-nasc">Informe sua data de nascimento.</div>
+      </div>
+    </div>
+
+    <p class="section-label">Termos de autorização</p>
+    <div class="card">
+      <div class="terms-scroll">
+        <p>Eu, identificado(a) pelos dados acima, autorizo a <strong>MCP Apoio Administrativo e Comercial Ltda</strong>, inscrita no CNPJ 41.593.784/0001-96, com sede na Rua Flores do Piauí, 137, Sala 2, Itaquera, São Paulo/SP, CEP 08.210-200, a utilizar minha imagem, voz e demais atributos da minha personalidade.</p>
+        <p>Esta autorização abrange o uso de fotografias, vídeos, gravações e qualquer outro material em que eu apareça, para fins de divulgação institucional, comercial e promocional, em todos os meios de comunicação existentes, incluindo meios digitais, redes sociais e materiais impressos.</p>
+        <p>A presente autorização é concedida gratuitamente, em caráter definitivo e irrevogável, sem limitação de território ou prazo, não gerando qualquer direito a remuneração, royalties ou participação nos resultados obtidos pela empresa.</p>
+        <p>Declaro estar ciente de que as imagens e materiais poderão ser editados, adaptados ou combinados com outros conteúdos, desde que preservada minha honra, imagem e dignidade, vedado o uso em contextos que causem dano moral ou constrangimento.</p>
+        <p>Esta autorização é concedida nos termos do Art. 20 do Código Civil Brasileiro e em conformidade com a Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018) e demais legislações aplicáveis.</p>
+        <p>Declaro que li e compreendi integralmente os presentes termos antes de manifestar meu consentimento de forma livre, informada e inequívoca.</p>
+      </div>
+      <label class="check-wrap">
+        <input type="checkbox" id="aceite"/>
+        <span class="check-text">Li e concordo plenamente com os termos de autorização de uso de imagem acima descritos.</span>
+      </label>
+    </div>
+
+    <button class="btn-submit" id="btn-enviar" onclick="enviar()">Confirmar autorização</button>
+    <p class="meta-note">Ao confirmar, seu aceite é registrado com data e hora de Brasília.<br>Dados tratados conforme a LGPD — Lei nº 13.709/2018.</p>
+
+  </div>
+
+  <div id="success-section">
+    <div class="success-card">
+      <div class="success-icon">✓</div>
+      <div class="success-title">Autorização confirmada</div>
+      <div class="success-body" id="success-msg"></div>
+      <div class="receipt" id="receipt-box"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <strong>MCP Apoio Administrativo e Comercial Ltda</strong><br>
+  CNPJ 41.593.784/0001-96 · R. Flores do Piauí, 137, Sala 2 — Itaquera, SP<br>
+  <a href="mailto:marco.filho@orthopride.com.br">marco.filho@orthopride.com.br</a> · (11) 4191-1120
+</footer>
+
+<script>
+// ⚠️ SUBSTITUA PELA URL DO SEU APPS SCRIPT APÓS IMPLANTAR
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbxTxAswqnHv6MaJQ_q2VteyRFrzlpVmCj83A7iD3p36SGuopgyr-y5rYY982bAJnvuXpg/exec';
+
+const docEl = document.getElementById('doc');
+docEl.addEventListener('input', function(){
+  let v = this.value.replace(/\D/g,'');
+  if(v.length<=11){
+    v=v.replace(/(\d{3})(\d)/,'$1.$2');
+    v=v.replace(/(\d{3})\.(\d{3})(\d)/,'$1.$2.$3');
+    v=v.replace(/(\d{3})\.(\d{3})\.(\d{3})(\d)/,'$1.$2.$3-$4');
+    this.value=v.slice(0,14);
+  } else {
+    this.value=v.slice(0,14);
+  }
+});
+
+function showErr(id,show){document.getElementById(id).style.display=show?'block':'none'}
+function markInvalid(id,v){document.getElementById(id).classList.toggle('invalid',v)}
+
+function enviar(){
+  const doc  = document.getElementById('doc').value.trim();
+  const nome = document.getElementById('nome').value.trim();
+  const nasc = document.getElementById('nasc').value;
+  const aceite = document.getElementById('aceite').checked;
+  let ok = true;
+
+  if(!doc||doc.replace(/\D/g,'').length<9){showErr('err-doc',true);markInvalid('doc',true);ok=false}
+  else{showErr('err-doc',false);markInvalid('doc',false)}
+
+  if(!nome||nome.trim().split(/\s+/).length<2){showErr('err-nome',true);markInvalid('nome',true);ok=false}
+  else{showErr('err-nome',false);markInvalid('nome',false)}
+
+  if(!nasc){showErr('err-nasc',true);markInvalid('nasc',true);ok=false}
+  else{showErr('err-nasc',false);markInvalid('nasc',false)}
+
+  if(!aceite){alert('Você precisa aceitar os termos para continuar.');ok=false}
+  if(!ok)return;
+
+  const btn = document.getElementById('btn-enviar');
+  btn.disabled=true;
+  btn.textContent='Enviando…';
+
+  const agora = new Date().toLocaleString('pt-BR',{
+    timeZone:'America/Sao_Paulo',
+    day:'2-digit',month:'2-digit',year:'numeric',
+    hour:'2-digit',minute:'2-digit',second:'2-digit'
+  });
+  const nascFmt = nasc.split('-').reverse().join('/');
+
+  const payload = JSON.stringify({
+    dataHora: agora,
+    nome: nome,
+    documento: doc,
+    nascimento: nascFmt
+  });
+
+  function mostrarSucesso(){
+    document.getElementById('success-msg').innerHTML=
+      '<strong>'+nome+'</strong>, seu consentimento foi registrado com sucesso e tem validade legal de acordo com a LGPD.';
+    document.getElementById('receipt-box').innerHTML=
+      '<strong>Documento:</strong> '+doc+'<br>'+
+      '<strong>Nome:</strong> '+nome+'<br>'+
+      '<strong>Data de nascimento:</strong> '+nascFmt+'<br>'+
+      '<strong>Aceite em:</strong> '+agora+' (Brasília)';
+    document.getElementById('form-section').style.display='none';
+    document.getElementById('success-section').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function erroEnvio(){
+    btn.disabled=false;
+    btn.textContent='Confirmar autorização';
+    alert('Erro ao registrar. Verifique sua conexão e tente novamente.');
+  }
+
+  // Fetch com fallback sendBeacon para mobile
+  fetch(SHEETS_URL,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:payload
+  })
+  .then(function(response){
+    return response.text();
+  })
+  .then(function(){
+    mostrarSucesso();
+  })
+  .catch(function(){
+    var blob = new Blob([payload],{type:'application/json'});
+    if(navigator.sendBeacon && navigator.sendBeacon(SHEETS_URL,blob)){
+      mostrarSucesso();
+    } else {
+      erroEnvio();
+    }
+  });
+}
+</script>
+</body>
+</html>
